@@ -1,0 +1,856 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Responsive Header</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <header class="border-bottom">
+      <!-- 🔹 MOBILE HEADER -->
+      <div
+        class="d-lg-none py-2 px-3 d-flex justify-content-between align-items-center"
+      >
+        <button
+          class="btn p-0"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#mobileNav"
+        >
+          <i class="fa-solid fa-bars fs-4"></i>
+        </button>
+
+        <img
+          src="https://demo.theme-sky.com/merto/wp-content/themes/merto/images/logo.png"
+          style="max-height: 40px"
+        />
+
+        <div class="d-flex gap-3">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <i class="fa-solid fa-bag-shopping"></i>
+        </div>
+      </div>
+
+      <!-- 🔹 DESKTOP HEADER -->
+      <div class="container py-3 d-none d-lg-block">
+        <div class="row align-items-center">
+          <div class="col-lg-2">
+            <img
+              src="https://demo.theme-sky.com/merto/wp-content/themes/merto/images/logo.png"
+              class="img-fluid"
+              style="max-height: 45px"
+            />
+          </div>
+
+          <div class="col-lg-6">
+            <div class="input-group">
+              <select class="form-select" style="max-width: 180px">
+                <option>All Categories</option>
+              </select>
+
+              <input
+                type="text"
+                class="form-control"
+                placeholder="Search for products"
+              />
+
+              <button class="btn btn-dark">
+                <i class="fa-solid fa-magnifying-glass"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="col-lg-4 text-end">
+            <i class="fa-regular fa-user me-3"></i>
+            <i class="fa-regular fa-heart me-3"></i>
+            <i class="fa-solid fa-bag-shopping"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- 🔹 DESKTOP NAVBAR -->
+      <nav
+        class="navbar navbar-expand-lg bg-light border-top d-none d-lg-block"
+      >
+        <div class="container">
+          <ul class="navbar-nav me-auto gap-3">
+            <li class="nav-item">
+              <button
+                class="nav-link fw-bold border-0 bg-transparent"
+                data-bs-toggle="offcanvas"
+                data-bs-target="#categorySidebar"
+              >
+                <i class="fa-solid fa-bars me-2"></i> SHOP BY CATEGORIES
+              </button>
+            </li>
+
+            <li class="nav-item"><a class="nav-link">Homepages</a></li>
+            <li class="nav-item"><a class="nav-link">Categories</a></li>
+            <li class="nav-item"><a class="nav-link">Products</a></li>
+            <li class="nav-item"><a class="nav-link">Pages</a></li>
+            <li class="nav-item"><a class="nav-link">About us</a></li>
+            <li class="nav-item"><a class="nav-link">Blog</a></li>
+          </ul>
+
+          <span class="navbar-text">Recently viewed</span>
+        </div>
+      </nav>
+    </header>
+
+    <!-- 🔹 MOBILE OFFCANVAS -->
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="mobileNav">
+      <div class="offcanvas-header-custom">
+        <div id="menuTabBtn" class="header-left" onclick="showMenu()">
+          <i class="fa-solid fa-bars"></i>
+        </div>
+
+        <div id="catTabBtn" class="header-title" onclick="showCategories()">
+          SHOP BY CATEGORIES
+        </div>
+
+        <div class="header-close" data-bs-dismiss="offcanvas">✕</div>
+      </div>
+
+      <div class="offcanvas-body p-0">
+        <!-- MENU -->
+        <div id="menuView">
+          <ul class="list-group list-group-flush">
+            <li
+              class="list-group-item d-flex justify-content-between text-danger"
+            >
+              Homepages <span>+</span>
+            </li>
+
+            <li class="list-group-item d-flex justify-content-between">
+              Categories <span>+</span>
+            </li>
+
+            <li class="list-group-item d-flex justify-content-between">
+              Products <span>+</span>
+            </li>
+
+            <li class="list-group-item d-flex justify-content-between">
+              Pages <span>+</span>
+            </li>
+
+            <li class="list-group-item">About us</li>
+            <li class="list-group-item">Blog</li>
+
+            <li class="list-group-item">
+              <i class="fa-solid fa-tag me-2"></i> Best Discount
+            </li>
+
+            <li
+              class="list-group-item d-flex justify-content-between text-muted"
+            >
+              Recently viewed <span>+</span>
+            </li>
+          </ul>
+          <hr />
+
+          <div class="p-3">
+            <div class="mb-2">
+              <img src="https://flagcdn.com/us.svg" width="18" /> English
+              &nbsp;&nbsp;
+              <img src="https://flagcdn.com/es.svg" width="18" /> Español
+              &nbsp;&nbsp;
+              <img src="https://flagcdn.com/fr.svg" width="18" /> Français
+              &nbsp;&nbsp;
+              <img src="https://flagcdn.com/pt.svg" width="18" /> Português
+            </div>
+
+            <div><strong>USD</strong> &nbsp; EUR &nbsp; BRL</div>
+          </div>
+        </div>
+
+        <!-- CATEGORIES -->
+        <div id="categoryView" style="display: none">
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item d-flex justify-content-between">
+              <span><i class="fa-solid fa-shirt me-2"></i> Fashion</span>
+              <span>+</span>
+            </li>
+
+            <li class="list-group-item d-flex justify-content-between">
+              <span
+                ><i class="fa-solid fa-mobile-screen me-2"></i> Phone &
+                Tablet</span
+              >
+              <span>+</span>
+            </li>
+
+            <li class="list-group-item d-flex justify-content-between">
+              <span
+                ><i class="fa-solid fa-laptop me-2"></i> Laptop & Computer</span
+              >
+              <span>+</span>
+            </li>
+
+            <li class="list-group-item d-flex justify-content-between">
+              <span><i class="fa-solid fa-tv me-2"></i> TV, Audio - Video</span>
+              <span>+</span>
+            </li>
+
+            <li class="list-group-item d-flex justify-content-between">
+              <span
+                ><i class="fa-solid fa-camera me-2"></i> Camera & Photo</span
+              >
+              <span>+</span>
+            </li>
+
+            <li class="list-group-item d-flex justify-content-between">
+              <span><i class="fa-solid fa-couch me-2"></i> Home & Decor</span>
+              <span>+</span>
+            </li>
+
+            <li class="list-group-item d-flex justify-content-between">
+              <span><i class="fa-solid fa-spa me-2"></i> Beauty & Health</span>
+              <span>+</span>
+            </li>
+
+            <li class="list-group-item d-flex justify-content-between">
+              <span
+                ><i class="fa-solid fa-gamepad me-2"></i> Game Accessories</span
+              >
+              <span>+</span>
+            </li>
+
+            <li class="list-group-item d-flex justify-content-between">
+              <span><i class="fa-solid fa-gear me-2"></i> Autopart</span>
+              <span>+</span>
+            </li>
+          </ul>
+
+          <hr />
+
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+              <i class="fa-regular fa-heart me-2"></i> Wishlist (0)
+            </li>
+
+            <li class="list-group-item">
+              <i class="fa-regular fa-user me-2"></i> Account
+            </li>
+          </ul>
+
+          <hr />
+
+          <div class="p-3">
+            <div class="mb-2">
+              <img src="https://flagcdn.com/us.svg" width="18" /> English
+              &nbsp;&nbsp;
+              <img src="https://flagcdn.com/es.svg" width="18" /> Español
+              &nbsp;&nbsp;
+              <img src="https://flagcdn.com/fr.svg" width="18" /> Français
+              &nbsp;&nbsp;
+              <img src="https://flagcdn.com/pt.svg" width="18" /> Português
+            </div>
+
+            <div><strong>USD</strong> &nbsp; EUR &nbsp; BRL</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 🔹 DESKTOP CATEGORY SIDEBAR -->
+    <div
+      class="offcanvas offcanvas-start d-none d-lg-block"
+      tabindex="-1"
+      id="categorySidebar"
+    >
+      <div class="offcanvas-header bg-dark text-white">
+        <h5>Shop By Categories</h5>
+        <button
+          type="button"
+          class="btn-close btn-close-white"
+          data-bs-dismiss="offcanvas"
+        ></button>
+      </div>
+
+      <div class="offcanvas-body p-0">
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item">
+            <a
+              href="#"
+              class="text-decoration-none text-dark d-flex justify-content-between"
+            >
+              <span><i class="fa-solid fa-shirt me-2"></i> Fashion</span>
+              <span>+</span>
+            </a>
+          </li>
+
+          <li class="list-group-item">
+            <a
+              href="#"
+              class="text-decoration-none text-dark d-flex justify-content-between"
+            >
+              <span
+                ><i class="fa-solid fa-mobile-screen me-2"></i> Phone &
+                Tablet</span
+              >
+              <span>+</span>
+            </a>
+          </li>
+
+          <li class="list-group-item">
+            <a
+              href="#"
+              class="text-decoration-none text-dark d-flex justify-content-between"
+            >
+              <span
+                ><i class="fa-solid fa-laptop me-2"></i> Laptop & Computer</span
+              >
+              <span>+</span>
+            </a>
+          </li>
+
+          <li class="list-group-item">
+            <a
+              href="#"
+              class="text-decoration-none text-dark d-flex justify-content-between"
+            >
+              <span><i class="fa-solid fa-tv me-2"></i> TV, Audio - Video</span>
+              <span>+</span>
+            </a>
+          </li>
+
+          <li class="list-group-item">
+            <a
+              href="#"
+              class="text-decoration-none text-dark d-flex justify-content-between"
+            >
+              <span
+                ><i class="fa-solid fa-camera me-2"></i> Camera & Photo</span
+              >
+              <span>+</span>
+            </a>
+          </li>
+
+          <li class="list-group-item">
+            <a
+              href="#"
+              class="text-decoration-none text-dark d-flex justify-content-between"
+            >
+              <span><i class="fa-solid fa-couch me-2"></i> Home & Decor</span>
+              <span>+</span>
+            </a>
+          </li>
+
+          <li class="list-group-item">
+            <a
+              href="#"
+              class="text-decoration-none text-dark d-flex justify-content-between"
+            >
+              <span><i class="fa-solid fa-spa me-2"></i> Beauty & Health</span>
+              <span>+</span>
+            </a>
+          </li>
+
+          <li class="list-group-item">
+            <a
+              href="#"
+              class="text-decoration-none text-dark d-flex justify-content-between"
+            >
+              <span
+                ><i class="fa-solid fa-gamepad me-2"></i> Game Accessories</span
+              >
+              <span>+</span>
+            </a>
+          </li>
+
+          <li class="list-group-item">
+            <a
+              href="#"
+              class="text-decoration-none text-dark d-flex justify-content-between"
+            >
+              <span><i class="fa-solid fa-gear me-2"></i> Autopart</span>
+              <span>+</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container py-5">
+      <!-- Breadcrumb -->
+      <nav class="mb-3 text-muted small">
+        Home > Shop > Laptop & Computer > Laptop > Macbook >
+        <span class="text-dark">Laptop Asus Vivobook I5 1355U</span>
+      </nav>
+
+      <div class="row">
+        <!-- LEFT GALLERY -->
+        <div class="col-lg-6">
+          <div class="d-flex">
+            <!-- Thumbnails -->
+            <div class="me-3">
+              <img
+                src="https://demo.theme-sky.com/merto/wp-content/uploads/2024/05/electronic-30-4.jpg"
+                class="thumb active"
+                onclick="changeImage(this)"
+              />
+
+              <img
+                src="https://demo.theme-sky.com/merto/wp-content/uploads/2024/05/electronic-30-3.jpg"
+                class="thumb"
+                onclick="changeImage(this)"
+              />
+
+              <img
+                src="https://demo.theme-sky.com/merto/wp-content/uploads/2024/05/electronic-30-2-700x700.jpg"
+                class="thumb"
+                onclick="changeImage(this)"
+              />
+            </div>
+
+            <!-- Main Image -->
+            <div
+              class="position-relative flex-grow-1 border rounded p-4 text-center"
+            >
+              <span class="badge bg-danger position-absolute top-0 start-0 m-2">
+                <i class="fa-solid fa-tag"></i> -35%
+              </span>
+
+              <div class="zoom-container">
+                <img
+                  id="mainImage"
+                  src="https://demo.theme-sky.com/merto/wp-content/uploads/2024/05/electronic-30-4.jpg"
+                  class="img-fluid zoom-image"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT INFO -->
+        <div class="col-lg-6">
+          <h5 class="text-muted">Asus</h5>
+
+          <h3 class="fw-bold">
+            Laptop Asus Vivobook I5 1355U, 8GB RAM, 512GB SSD
+          </h3>
+
+          <div class="mb-2">
+            <i class="fa-solid fa-star text-warning"></i>
+            <i class="fa-solid fa-star text-warning"></i>
+            <i class="fa-solid fa-star text-warning"></i>
+            <i class="fa-solid fa-star text-warning"></i>
+            <i class="fa-regular fa-star text-warning"></i>
+
+            <small class="text-muted ms-2">4.50 (2 Reviews)</small>
+          </div>
+
+          <ul class="list-unstyled small mb-3">
+            <li>
+              <i class="fa-solid fa-check text-success"></i> Screen size 15.6"
+            </li>
+            <li>
+              <i class="fa-solid fa-check text-success"></i> Intel Core i3
+            </li>
+            <li><i class="fa-solid fa-check text-success"></i> Ram 8 GB</li>
+          </ul>
+
+          <div class="mb-3">
+            <h3 class="d-inline">$999</h3>
+            <span class="text-muted text-decoration-line-through ms-2"
+              >$1,536</span
+            >
+            <span class="text-danger ms-2">(Save $537)</span>
+          </div>
+
+          <span class="badge bg-success mb-3">
+            <i class="fa-solid fa-circle-check"></i> In stock
+          </span>
+
+          <!-- Quantity -->
+          <div class="d-flex align-items-center mb-3">
+            <div class="border rounded d-flex align-items-center me-3">
+              <button class="btn btn-light" onclick="decreaseQty()">
+                <i class="fa-solid fa-minus"></i>
+              </button>
+
+              <span id="qty" class="px-3">1</span>
+
+              <button class="btn btn-light" onclick="increaseQty()">
+                <i class="fa-solid fa-plus"></i>
+              </button>
+            </div>
+
+            <button class="btn btn-dark me-2 px-4">
+              <i class="fa-solid fa-cart-shopping"></i> ADD TO CART
+            </button>
+
+            <button class="btn btn-danger px-4">BUY NOW</button>
+          </div>
+
+          <div class="mb-3 small text-muted">
+            <i class="fa-regular fa-heart"></i> Add to wishlist &nbsp;&nbsp;
+            <i class="fa-solid fa-code-compare"></i> Add to compare
+          </div>
+
+          <!-- Special Offer -->
+          <div class="border rounded p-3 mb-3 small">
+            <div>
+              <i class="fa-solid fa-credit-card"></i> 10% off, maximum $20 when
+              paying with PAYPAL
+            </div>
+            <div>
+              <i class="fa-solid fa-truck"></i> 50% off or More iPad Cases
+            </div>
+          </div>
+
+          <div class="small text-muted">
+            SKU: 69TFECSCSM <br />
+            Categories: Laptop, Macbook, MSI
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container py-5">
+      <h3 class="mb-4">Related products</h3>
+
+      <div class="swiper relatedSwiper">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide">
+            <div class="product-card">
+              <div class="product-img">
+                <img
+                  src="https://demo.theme-sky.com/merto/wp-content/uploads/2024/05/electronic-43-300x300.jpg"
+                />
+                <div class="product-actions">
+                  <button title="Wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
+                  <button title="Compare">
+                    <i class="fa-solid fa-code-compare"></i>
+                  </button>
+                  <button title="Quick View">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                  </button>
+                  <button title="Add to Cart">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="product-info">
+                <p>Smart Watch</p>
+                <h6>$210</h6>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="product-card">
+              <div class="product-img">
+                <img
+                  src="https://demo.theme-sky.com/merto/wp-content/uploads/2024/05/cosmetic-8-300x300.jpg"
+                />
+                <div class="product-actions">
+                  <button title="Wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
+                  <button title="Compare">
+                    <i class="fa-solid fa-code-compare"></i>
+                  </button>
+                  <button title="Quick View">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                  </button>
+                  <button title="Add to Cart">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="product-info">
+                <p>Foundation</p>
+                <h6>$42</h6>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="product-card">
+              <div class="product-img">
+                <img
+                  src="https://demo.theme-sky.com/merto/wp-content/uploads/2024/05/electronic-75-300x300.jpg"
+                />
+                <div class="product-actions">
+                  <button title="Wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
+                  <button title="Compare">
+                    <i class="fa-solid fa-code-compare"></i>
+                  </button>
+                  <button title="Quick View">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                  </button>
+                  <button title="Add to Cart">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="product-info">
+                <p>Gaming Device</p>
+                <h6>$38</h6>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="product-card">
+              <div class="product-img">
+                <img
+                  src="https://demo.theme-sky.com/merto/wp-content/uploads/2024/05/electronic-15-300x300.jpg"
+                />
+                <div class="product-actions">
+                  <button title="Wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
+                  <button title="Compare">
+                    <i class="fa-solid fa-code-compare"></i>
+                  </button>
+                  <button title="Quick View">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                  </button>
+                  <button title="Add to Cart">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="product-info">
+                <p>Projector</p>
+                <h6>$187</h6>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="product-card">
+              <div class="product-img">
+                <img
+                  src="https://demo.theme-sky.com/merto/wp-content/uploads/2024/05/electronic-35-300x300.jpg"
+                />
+                <div class="product-actions">
+                  <button title="Wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
+                  <button title="Compare">
+                    <i class="fa-solid fa-code-compare"></i>
+                  </button>
+                  <button title="Quick View">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                  </button>
+                  <button title="Add to Cart">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="product-info">
+                <p>Smart Camera</p>
+                <h6>$199</h6>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="product-card">
+              <div class="product-img">
+                <img
+                  src="https://demo.theme-sky.com/merto/wp-content/uploads/2024/05/electronic-43-300x300.jpg"
+                />
+                <div class="product-actions">
+                  <button title="Wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
+                  <button title="Compare">
+                    <i class="fa-solid fa-code-compare"></i>
+                  </button>
+                  <button title="Quick View">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                  </button>
+                  <button title="Add to Cart">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="product-info">
+                <p>Smart Watch</p>
+                <h6>$210</h6>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="product-card">
+              <div class="product-img">
+                <img
+                  src="https://demo.theme-sky.com/merto/wp-content/uploads/2024/05/cosmetic-8-300x300.jpg"
+                />
+                <div class="product-actions">
+                  <button title="Wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
+                  <button title="Compare">
+                    <i class="fa-solid fa-code-compare"></i>
+                  </button>
+                  <button title="Quick View">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                  </button>
+                  <button title="Add to Cart">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="product-info">
+                <p>Makeup</p>
+                <h6>$42</h6>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Arrows -->
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="row">
+          <!-- LOGO + INFO -->
+          <div class="col-lg-3">
+            <h2 class="logo">
+              <img
+                src="https://demo.theme-sky.com/merto/wp-content/uploads/2024/04/logo.png"
+                class="img-fluid"
+                style="max-height: 40px"
+              />
+            </h2>
+
+            <p>
+              <i class="fa-solid fa-location-dot"></i> 29 SE 2nd Ave, Miami<br />
+              Florida 33131, United States
+            </p>
+
+            <p><i class="fa-regular fa-envelope"></i> info@example.com</p>
+
+            <h5>(+92) 3942 7879</h5>
+          </div>
+
+          <!-- SHOPPING -->
+          <div class="col-lg-2">
+            <h6>SHOPPING</h6>
+            <ul>
+              <li>Wishlist</li>
+              <li>Shop by Brand</li>
+              <li>Offers</li>
+              <li>Track order</li>
+              <li>Size Guide</li>
+            </ul>
+          </div>
+
+          <!-- INFORMATION -->
+          <div class="col-lg-2">
+            <h6>INFORMATION</h6>
+            <ul>
+              <li>Track Order</li>
+              <li>Shipping & Returns</li>
+              <li>About us</li>
+              <li>Help</li>
+              <li>Gift Cards</li>
+            </ul>
+          </div>
+
+          <!-- ACCOUNT -->
+          <div class="col-lg-2">
+            <h6>ACCOUNT</h6>
+            <ul>
+              <li>Cart</li>
+              <li>My account</li>
+              <li>My orders</li>
+              <li>Wishlist</li>
+              <li>Affiliate Program</li>
+            </ul>
+          </div>
+
+          <!-- NEWSLETTER -->
+          <div class="col-lg-3">
+            <h5>Let’s keep in touch</h5>
+
+            <div class="newsletter">
+              <input type="email" placeholder="enter your email address" />
+              <button><i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+
+            <div class="social my-4">
+              <i class="fa-brands fa-facebook-f"></i>
+              <i class="fa-brands fa-tiktok"></i>
+              <i class="fa-brands fa-x-twitter"></i>
+              <i class="fa-brands fa-youtube"></i>
+              <i class="fa-brands fa-instagram"></i>
+            </div>
+          </div>
+        </div>
+
+        <hr />
+
+        <!-- HELP BAR -->
+        <div class="help-bar">
+          <div>
+            <i class="fa-solid fa-phone"></i>
+            <p>
+              Didn't find what you were looking for?<br /><span
+                >Contact Us</span
+              >
+            </p>
+          </div>
+
+          <div>
+            <i class="fa-regular fa-face-smile"></i>
+            <p>How can we help you today?<br /><span>Help Center</span></p>
+          </div>
+
+          <div>
+            <i class="fa-regular fa-comment"></i>
+            <p>
+              We’d love to hear what you think!<br /><span>Give Feedback</span>
+            </p>
+          </div>
+        </div>
+
+        <hr />
+
+        <!-- BOTTOM -->
+        <div class="footer-bottom">
+          <p>Copyright © Merto. All Rights Reserved</p>
+
+          <div class="payments">
+            <img src="https://cdn-icons-png.flaticon.com/512/196/196578.png" />
+            <img src="https://cdn-icons-png.flaticon.com/512/196/196561.png" />
+            <img src="https://cdn-icons-png.flaticon.com/512/196/196539.png" />
+            <img src="https://cdn-icons-png.flaticon.com/512/196/196566.png" />
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
